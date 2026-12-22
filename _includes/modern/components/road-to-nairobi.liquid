@@ -1,0 +1,66 @@
+<!-- Road to Nairobi: the three 2027 events on a map of Kenya. Motion lives in assets/modern/js/home-motion.js; without it the full route is shown. -->
+{% assign current_locale = site.active_lang | default: site.default_lang | default: 'en' %}
+{% assign t = site.data.translations[current_locale] %}
+
+<section class="road" data-road>
+  <div class="road__head">
+    <h2>{{ t.home.events_title }}</h2>
+    <p>{{ t.home.events_subtitle }}</p>
+  </div>
+
+  <div class="road__body">
+    <!-- Kenya outline and lakes: Natural Earth, public domain. The list beside it carries the same information as text. -->
+    <div class="road__map" aria-hidden="true">
+      <svg viewBox="-70 -10 580 632" focusable="false">
+        <defs>
+          <pattern id="road-dots" width="12" height="12" patternUnits="userSpaceOnUse">
+            <circle cx="6" cy="6" r="2.1"/>
+          </pattern>
+        </defs>
+        <path class="road__land" d="M0.2 389.7L2.6 319.1L15.7 293.2L30.7 277.5L34.9 267.0L42.1 260.2L53.9 254.9L53.0 246.7L63.9 230.9L64.7 223.1L60.3 180.8L50.5 160.5L41.3 154.1L37.4 142.3L32.9 139.7L30.0 124.8L32.3 110.5L15.9 100.8L17.1 97.4L13.9 96.2L4.6 76.3L82.1 0.0L81.9 4.8L85.5 7.6L94.1 4.4L110.7 8.9L114.0 20.1L111.8 41.1L127.3 61.5L180.3 64.8L251.2 110.6L335.7 122.2L345.5 114.9L356.5 98.4L411.9 73.2L434.4 91.8L479.0 90.9L446.5 137.4L423.9 160.7L424.7 381.8L457.3 423.9L458.0 431.3L442.0 446.2L432.4 448.5L425.7 446.6L423.1 452.9L419.4 450.9L419.9 465.7L404.6 481.9L390.3 482.9L379.3 490.8L376.8 498.7L377.7 510.7L372.9 524.6L365.5 530.6L357.7 544.1L349.9 569.1L328.6 607.1L323.3 606.1L319.3 611.1L317.4 610.2L233.8 550.0L228.7 542.0L222.5 539.4L227.3 524.3L224.6 512.3L9.1 391.9Z"/>
+        <path class="road__dots" fill="url(#road-dots)" d="M0.2 389.7L2.6 319.1L15.7 293.2L30.7 277.5L34.9 267.0L42.1 260.2L53.9 254.9L53.0 246.7L63.9 230.9L64.7 223.1L60.3 180.8L50.5 160.5L41.3 154.1L37.4 142.3L32.9 139.7L30.0 124.8L32.3 110.5L15.9 100.8L17.1 97.4L13.9 96.2L4.6 76.3L82.1 0.0L81.9 4.8L85.5 7.6L94.1 4.4L110.7 8.9L114.0 20.1L111.8 41.1L127.3 61.5L180.3 64.8L251.2 110.6L335.7 122.2L345.5 114.9L356.5 98.4L411.9 73.2L434.4 91.8L479.0 90.9L446.5 137.4L423.9 160.7L424.7 381.8L457.3 423.9L458.0 431.3L442.0 446.2L432.4 448.5L425.7 446.6L423.1 452.9L419.4 450.9L419.9 465.7L404.6 481.9L390.3 482.9L379.3 490.8L376.8 498.7L377.7 510.7L372.9 524.6L365.5 530.6L357.7 544.1L349.9 569.1L328.6 607.1L323.3 606.1L319.3 611.1L317.4 610.2L233.8 550.0L228.7 542.0L222.5 539.4L227.3 524.3L224.6 512.3L9.1 391.9Z"/>
+        <path class="road__lake" d="M54.8 346.1L48.2 349.0L34.7 350.7L33.4 359.2L22.5 356.2L16.5 357.7L9.6 368.2L10.1 373.0L15.8 382.3L14.6 385.9L9.4 392.1L0.2 389.7L1.3 330.6L2.6 319.1L4.4 316.7L6.2 331.0L9.6 334.4L13.5 335.0L13.0 339.3L23.1 350.6L26.0 349.8L31.2 341.3L49.1 335.0Z M164.0 184.1L160.3 185.2L158.1 182.7L151.4 165.5L145.9 157.1L135.2 147.3L132.8 139.5L124.0 127.5L118.3 113.6L116.8 103.0L123.0 56.4L127.3 61.5L137.7 62.7L139.3 121.2L144.6 137.1L151.6 148.9L165.1 158.0L167.8 165.9L167.1 177.3Z"/>
+        <path class="road__track" d="M357.0 547.3C317.0 357.29999999999995 182.2 239.89999999999998 52.2 334.9"/>
+        <path class="road__track" d="M52.2 334.9C107.2 339.9 145.0 361.7 175.0 406.7"/>
+        <path class="road__leg" data-road-leg="kisumu" d="M357.0 547.3C317.0 357.29999999999995 182.2 239.89999999999998 52.2 334.9"/>
+        <path class="road__leg" data-road-leg="nairobi" d="M52.2 334.9C107.2 339.9 145.0 361.7 175.0 406.7"/>
+        <g class="road__pin" data-road-pin="kilifi" transform="translate(357.0 547.3)">
+          <circle r="9"/><text x="20" y="7">Kilifi</text>
+        </g>
+        <g class="road__pin" data-road-pin="kisumu" transform="translate(52.2 334.9)">
+          <circle r="9"/><text x="-18" y="-20" text-anchor="middle">Kisumu</text>
+        </g>
+        <g class="road__pin road__pin--main" data-road-pin="nairobi" transform="translate(175.0 406.7)">
+          <circle r="13"/><text y="48" text-anchor="middle">Nairobi</text>
+        </g>
+      </svg>
+    </div>
+
+    <ol class="road__stops">
+      <li class="road__stop" data-road-stop="kilifi">
+        <img src="https://res.cloudinary.com/dzhhyyc8a/image/upload/v1795117068/arc-conf/venues/kilifi.jpg" alt="Aerial view of Kilifi Creek" loading="lazy" width="800" height="450">
+        <div class="road__stop-text">
+          <p class="road__date">{{ t.home.kilifi_date }}</p>
+          <h3>{{ t.home.kilifi_title }}</h3>
+          <p class="road__place">{{ t.home.kilifi_location }}</p>
+        </div>
+      </li>
+      <li class="road__stop" data-road-stop="kisumu">
+        <img src="https://res.cloudinary.com/dzhhyyc8a/image/upload/v1795117068/arc-conf/venues/kisumu-city.jpg" alt="Kisumu city seen across Lake Victoria" loading="lazy" width="800" height="450">
+        <div class="road__stop-text">
+          <p class="road__date">{{ t.home.kisumu_date }}</p>
+          <h3>{{ t.home.kisumu_title }}</h3>
+          <p class="road__place">{{ t.home.kisumu_location }}</p>
+        </div>
+      </li>
+      <li class="road__stop road__stop--main" data-road-stop="nairobi">
+        <img src="{{ site.baseurl }}/images/venues/sarit/sarit1.jpg" alt="Sarit Expo Centre in Nairobi" loading="lazy" width="800" height="450">
+        <div class="road__stop-text">
+          <p class="road__date">{{ t.home.main_conf_date }}</p>
+          <h3>{{ t.home.main_conf_title }}</h3>
+          <p class="road__place">{{ t.home.main_conf_location }}</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>

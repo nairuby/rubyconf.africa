@@ -3,7 +3,7 @@
   lang="{{ site.active_lang | default: site.default_lang | default: 'en' }}"
 >
   {% include modern/head.liquid %}
-  <body class="bg-gray-50 font-sans antialiased">
+  <body class="site-2027 bg-gray-50 font-sans antialiased">
     <div class="min-h-screen flex flex-col">
       <!-- Header and Navigation-->
       {% include modern/navigation.liquid %}
@@ -26,11 +26,5 @@
         <i class="fas fa-angle-double-up text-lg"></i>
       </button>
     </div>
-
-    <!-- Modern JavaScript -->
-    <script
-      type="module"
-      src="{{ site.baseurl }}/assets/modern/js/main.js"
-    ></script>
   </body>
 </html>

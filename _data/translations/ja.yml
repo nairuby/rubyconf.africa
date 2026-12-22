@@ -10,6 +10,7 @@ navigation:
   practicalities: "実務情報"
   blog: "ブログ"
   code_of_conduct: "行動規範"
+  dark_theme: "ダークテーマ"
 
 conference:
   welcome: "Ruby Conf Africaへようこそ"

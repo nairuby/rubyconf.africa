@@ -1,0 +1,33 @@
+<!-- Homepage hero. Motion lives in assets/modern/js/home-motion.js; without it the logo gem is shown as a plain shape. -->
+{% assign current_locale = site.active_lang | default: site.default_lang | default: 'en' %}
+{% assign t = site.data.translations[current_locale] %}
+{% assign theme_parts = t.home.about_subtitle | replace: "：", ":" | split: ":" %}
+
+<section class="home-hero" data-hero>
+  <canvas class="home-hero__canvas" data-hero-canvas aria-hidden="true"></canvas>
+
+  <div class="home-hero__inner">
+    <div class="home-hero__copy">
+      <h1>
+        <span class="home-hero__name">{{ t.home.hero_title }}</span>
+        <span class="home-hero__theme" data-hero-theme>{{ theme_parts[0] | strip }}</span>
+        <span class="home-hero__tagline">{{ theme_parts[1] | strip }}</span>
+      </h1>
+
+      <p class="home-hero__facts">
+        <span>{{ t.home.hero_date }}</span>
+        <span>{{ t.home.hero_location }}</span>
+      </p>
+
+      <div class="home-hero__actions">
+        <a class="home-hero__primary" href="{{ site.data.conference.info.cfp_url }}" target="_blank" rel="noopener noreferrer">
+          {{ t.speakers_page.submit_proposal }}
+        </a>
+        <a class="home-hero__secondary" href="{{ site.baseurl }}/about-us">{{ t.home.learn_more }}</a>
+      </div>
+    </div>
+
+    <!-- The script reads these paths to know where the code characters go. -->
+    {% include modern/components/gem.liquid class="home-hero__gem" %}
+  </div>
+</section>

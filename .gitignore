@@ -94,6 +94,7 @@ pnpm-lock.yaml
 assets/modern/css/main.css
 assets/modern/css/main.purged.css
 assets/modern/js/bundle.js
+assets/modern/js/home.bundle.js
 
 # Build artifacts
 *.log

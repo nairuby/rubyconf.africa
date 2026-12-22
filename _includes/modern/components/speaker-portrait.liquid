@@ -1,0 +1,9 @@
+<!-- A speaker in a list: photo, name, role and talk. Param: speaker. The 2026 pages use speaker-card instead. -->
+{% assign portrait = include.speaker.image.first | default: include.speaker.image | default: "/images/default-speaker.jpg" %}
+{% assign talk = include.speaker.talk_title | strip %}
+<a class="portrait" href="{{ site.baseurl }}/speakers/{{ include.speaker.name | slugify }}">
+  <span class="portrait__photo"><img src="{{ portrait }}" alt="" loading="lazy"></span>
+  <strong>{{ include.speaker.name }}</strong>
+  <span class="portrait__role">{{ include.speaker.bio }}</span>
+  {% if talk != "" %}<span class="portrait__talk">{{ talk }}</span>{% endif %}
+</a>

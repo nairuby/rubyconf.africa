@@ -1,34 +1,25 @@
 ---
-layout: application
+layout: modern/application
 permalink: /blog
 title: "Ruby Conf Africa Blogs"
-description: "Explore the latest news, insights, and updates about Ruby Conf Africa 2024. Stay informed about our events, speakers, and community activities."
+description: "Explore the latest news, insights, and updates about Ruby Conf Africa. Stay informed about our events, speakers, and community activities."
 image: "/images/logo/arc_logo_coloured.png"
 ---
 
-<!--Sidebar Page Container-->
-<div class="sidebar-page-container" style="margin-top: 40px">
-  <div class="auto-container">
-    <div class="row clearfix">
-      <!--Content Side / Blog Sidebar-->
-      <div class="content-side col-lg-8 col-md-12 col-sm-12 centered">
-        <div class="blog-sidebar">
-          <!-- News Block Three -->
+{% include modern/components/page-header.liquid title="Blog" %}
 
-          {% for blog in site.data.blogs %} {% include blog_block.liquid
-          blog=blog %} {% endfor %}
-
-          <!--Styled Pagination-->
-          <!--                    <ul class="styled-pagination">-->
-          <!--                        <li><a href="#">1</a></li>-->
-          <!--                        <li><a href="#" class="active">2</a></li>-->
-          <!--                        <li><a href="#">3</a></li>-->
-          <!--                        <li><a href="#"><span class="icon fa fa-angle-right"></span></a></li>-->
-          <!--                    </ul>-->
-          <!--End Styled Pagination-->
-        </div>
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    {% for blog in site.data.blogs %}
+    <article class="bg-white rounded-lg overflow-hidden">
+      <img src="{{ blog.image | replace: './', '/' }}" alt="" class="w-full h-64 object-cover" loading="lazy">
+      <div class="p-6">
+        <h2 class="text-xl font-bold text-gray-900 mb-2">
+          <a href="{{ blog.url }}" target="_blank" rel="noopener noreferrer" class="hover:underline">{{ blog.title }}</a>
+        </h2>
+        <p class="text-gray-600">{{ blog.author }}</p>
       </div>
-    </div>
+    </article>
+    {% endfor %}
   </div>
 </div>
-<!-- End Sidebar Page Container -->
