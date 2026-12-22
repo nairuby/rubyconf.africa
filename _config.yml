@@ -106,7 +106,7 @@ tailwind:
 archive_isolation:
   enabled: true
   preserve_original_assets: true
-  archive_years: [2015, 2016, 2017, 2018, 2019, 2021, 2024, "2024-mini", 2025, 2026] # TODO: Add 2025
+  archive_years: [2025, 2026] # 2015-2024 are in nairuby/rubyconf-africa-archive
 
 # Asset settings
 #assets:
@@ -170,54 +170,6 @@ collections:
   speakers:
     output: true
     permalink: /speaker/:name/
-  year-2015:
-    output: true
-    permalink: /2015/:path
-  speakers_2015:
-    output: true
-    permalink: /2015/speaker/:name/
-  year-2016:
-    output: true
-    permalink: /2016/:path
-  speakers_2016:
-    output: true
-    permalink: /2016/speaker/:name/
-  year-2017:
-    output: true
-    permalink: /2017/:path
-  speakers_2017:
-    output: true
-    permalink: /2017/speaker/:name/
-  year-2018:
-    output: true
-    permalink: /2018/:path
-  speakers_2018:
-    output: true
-    permalink: /2018/speaker/:name/
-  year-2019:
-    output: true
-    permalink: /2019/:path
-  speakers_2019:
-    output: true
-    permalink: /2019/speaker/:name/
-  year-2021:
-    output: true
-    permalink: /2021/:path
-  speakers_2021:
-    output: true
-    permalink: /2021/speaker/:name/
-  year-2024:
-    output: true
-    permalink: /2024/:path
-  speakers_2024:
-    output: true
-    permalink: /2024/speaker/:name/
-  year-2024-mini:
-    output: true
-    permalink: /2024-mini/:path
-  speakers_2024_mini:
-    output: true
-    permalink: /2024-mini/speaker/:name/
   year-2025:
     output: true
     permalink: /2025/:path
