@@ -8,8 +8,6 @@ class ModernNavigation {
   constructor() {
     this.mobileMenuButton = null;
     this.mobileMenu = null;
-    this.dropdownButtons = [];
-    this.dropdowns = [];
     this.isMenuOpen = false;
 
     this.init();
@@ -27,12 +25,52 @@ class ModernNavigation {
   }
 
   setupNavigation() {
+    this.setupTheme();
     this.setupMobileMenu();
     this.setupDropdowns();
     this.setupLanguageSelector();
     this.setupSmoothScrolling();
     this.setupActiveStates();
     this.setupKeyboardNavigation();
+  }
+
+  setupTheme() {
+    const button = document.getElementById("theme-toggle");
+    if (!button) return;
+
+    const root = document.documentElement;
+    const barColour = document.querySelector('meta[name="theme-color"]');
+    const show = (theme) => {
+      root.dataset.theme = theme;
+      button.setAttribute("aria-pressed", String(theme === "dark"));
+      if (barColour) barColour.content = theme === "dark" ? "#160a0b" : "#ffffff";
+    };
+    const saved = () => {
+      try {
+        return localStorage.getItem("theme");
+      } catch {
+        return null;
+      }
+    };
+
+    show(root.dataset.theme || "light");
+
+    button.addEventListener("click", () => {
+      const theme = root.dataset.theme === "dark" ? "light" : "dark";
+      show(theme);
+      try {
+        localStorage.setItem("theme", theme);
+      } catch {
+        // Private browsing: the choice lasts for this page only
+      }
+    });
+
+    // Follow the device until the visitor makes a choice
+    window
+      .matchMedia("(prefers-color-scheme: dark)")
+      .addEventListener("change", (e) => {
+        if (!saved()) show(e.matches ? "dark" : "light");
+      });
   }
 
   setupMobileMenu() {
@@ -61,6 +99,7 @@ class ModernNavigation {
         if (e.key === "Escape") {
           if (this.isMenuOpen) {
             this.closeMobileMenu();
+            this.mobileMenuButton.focus();
           }
           // Also close language dropdowns
           this.closeAllLanguageDropdowns();
@@ -79,7 +118,7 @@ class ModernNavigation {
 
   openMobileMenu() {
     this.mobileMenu.classList.remove("hidden");
-    this.mobileMenu.classList.add("animate-fade-in");
+    this.mobileMenu.closest(".nav").classList.add("is-open");
     this.mobileMenuButton.setAttribute("aria-expanded", "true");
 
     // Update button icon - switch from hamburger to close
@@ -102,7 +141,7 @@ class ModernNavigation {
 
   closeMobileMenu() {
     this.mobileMenu.classList.add("hidden");
-    this.mobileMenu.classList.remove("animate-fade-in");
+    this.mobileMenu.closest(".nav").classList.remove("is-open");
     this.mobileMenuButton.setAttribute("aria-expanded", "false");
 
     // Update button icon - switch from close to hamburger
@@ -118,31 +157,27 @@ class ModernNavigation {
   }
 
   setupDropdowns() {
-    // Setup desktop dropdown menus
-    const dropdownContainers = document.querySelectorAll(".group");
+    // Hover is handled in CSS; this covers touch and keyboard
+    document.querySelectorAll(".nav__group").forEach((group) => {
+      const button = group.querySelector("button");
+      const setOpen = (open) =>
+        button.setAttribute("aria-expanded", String(open));
 
-    dropdownContainers.forEach((container) => {
-      const button = container.querySelector("button");
-      const dropdown = container.querySelector(".absolute");
-
-      if (button && dropdown) {
-        // Mouse events
-        container.addEventListener("mouseenter", () => {
-          this.openDropdown(dropdown);
-        });
-
-        container.addEventListener("mouseleave", () => {
-          this.closeDropdown(dropdown);
-        });
-
-        // Keyboard events
-        button.addEventListener("keydown", (e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            this.toggleDropdown(dropdown);
-          }
-        });
-      }
+      button.addEventListener("click", () =>
+        setOpen(button.getAttribute("aria-expanded") !== "true"),
+      );
+      group.addEventListener("focusout", (e) => {
+        if (!group.contains(e.relatedTarget)) setOpen(false);
+      });
+      group.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          setOpen(false);
+          button.focus();
+        }
+      });
+      document.addEventListener("click", (e) => {
+        if (!group.contains(e.target)) setOpen(false);
+      });
     });
   }
 
@@ -195,24 +230,6 @@ class ModernNavigation {
     });
   }
 
-  openDropdown(dropdown) {
-    dropdown.classList.remove("opacity-0", "invisible");
-    dropdown.classList.add("opacity-100", "visible");
-  }
-
-  closeDropdown(dropdown) {
-    dropdown.classList.remove("opacity-100", "visible");
-    dropdown.classList.add("opacity-0", "invisible");
-  }
-
-  toggleDropdown(dropdown) {
-    if (dropdown.classList.contains("opacity-100")) {
-      this.closeDropdown(dropdown);
-    } else {
-      this.openDropdown(dropdown);
-    }
-  }
-
   setupSmoothScrolling() {
     // Add smooth scrolling for anchor links
     const anchorLinks = document.querySelectorAll('a[href^="#"]');
@@ -258,8 +275,6 @@ class ModernNavigation {
         (currentPath.endsWith(".html") &&
           linkPath === currentPath.replace(".html", ""))
       ) {
-        link.classList.add("text-red-600", "font-semibold");
-        link.classList.remove("text-gray-700");
         link.setAttribute("aria-current", "page");
       }
     });
@@ -267,10 +282,14 @@ class ModernNavigation {
 
   setupKeyboardNavigation() {
     // Improve keyboard navigation
-    const navLinks = document.querySelectorAll("nav a, nav button");
+    const all = [...document.querySelectorAll("nav a, nav button")];
 
-    navLinks.forEach((link, index) => {
+    all.forEach((link) => {
       link.addEventListener("keydown", (e) => {
+        const navLinks = all.filter((item) =>
+          item.checkVisibility({ checkVisibilityCSS: true }),
+        );
+        const index = navLinks.indexOf(link);
         let targetIndex;
 
         switch (e.key) {
@@ -305,7 +324,7 @@ class ModernNavigation {
   // Public method to handle window resize
   handleResize() {
     // Close mobile menu on desktop
-    if (window.innerWidth >= 768 && this.isMenuOpen) {
+    if (window.innerWidth >= 1024 && this.isMenuOpen) {
       this.closeMobileMenu();
     }
   }

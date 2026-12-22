@@ -1,0 +1,373 @@
+/* Homepage hero and Road to Nairobi. */
+
+/* Hero */
+.home-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--night);
+  color: #fff;
+}
+
+.home-hero__canvas {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.home-hero__inner {
+  display: grid;
+  gap: 3rem;
+  align-items: center;
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 3.5rem 1rem 4rem;
+}
+
+.home-hero h1 {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--display);
+}
+
+.home-hero__name {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.home-hero__theme {
+  margin-top: 1rem;
+  font-size: clamp(3.25rem, 15vw, 7rem);
+  font-stretch: 112%;
+  font-weight: 850;
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.home-hero__tagline {
+  margin-top: 1rem;
+  color: var(--gold);
+  font-size: clamp(1.5rem, 5.5vw, 2.25rem);
+  font-weight: 600;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.home-hero__facts {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-top: 1.75rem;
+  color: #ecdcdc;
+  font-size: 1.125rem;
+}
+
+.home-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.home-hero__actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3.25rem;
+  padding: 0 1.5rem;
+  border-radius: 0.375rem;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.home-hero__primary {
+  background: var(--ruby);
+  color: #fff;
+}
+
+.home-hero__primary:hover {
+  background: #b9151b;
+}
+
+.home-hero__secondary {
+  box-shadow: inset 0 0 0 1px #ffffff80;
+  color: #fff;
+}
+
+.home-hero__secondary:hover {
+  background: #fff;
+  color: var(--night);
+}
+
+.home-hero__gem {
+  width: 100%;
+  max-width: 26rem;
+  margin: 0 auto;
+  overflow: visible;
+}
+
+/* The plain gem only appears if the script has not taken over after 2.5s. */
+.home-hero__gem path {
+  fill: var(--ruby);
+}
+
+.home-hero__gem circle {
+  fill: var(--gold);
+}
+
+.home-hero__gem {
+  opacity: 0;
+  animation: home-gem-fallback 0.4s 2.5s forwards;
+}
+
+.home-hero.is-live .home-hero__gem {
+  animation: none;
+}
+
+@keyframes home-gem-fallback {
+  to {
+    opacity: 1;
+  }
+}
+
+@media (min-width: 40rem) {
+  .home-hero__inner {
+    padding-inline: 1.5rem;
+  }
+
+  .home-hero__facts {
+    flex-direction: row;
+    flex-wrap: wrap;
+    column-gap: 2rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .home-hero__inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    min-height: min(44rem, calc(100svh - 4rem));
+    padding: 4rem 2rem;
+  }
+
+  .home-hero__theme {
+    font-size: clamp(4.5rem, 7.6vw, 7rem);
+  }
+
+  .home-hero__gem {
+    max-width: none;
+  }
+}
+
+/* Road to Nairobi */
+.road {
+  --land: #faf1ee;
+  --dots: #e6c9c3;
+  --lake: #b9d9e6;
+  --route: #c99f98;
+
+  background: var(--surface);
+  color: var(--ink);
+  padding: 4rem 1rem;
+}
+
+[data-theme="dark"] .road {
+  --land: #432d2d;
+  --dots: #6d4c4a;
+  --lake: #3f6675;
+  --route: #a07570;
+}
+
+.road__head,
+.road__body {
+  max-width: 80rem;
+  margin: 0 auto;
+}
+
+.road h2,
+.road h3,
+.road__date {
+  font-family: var(--display);
+}
+
+.road h2 {
+  font-size: clamp(2rem, 6vw, 3.25rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.road__head p {
+  max-width: 36rem;
+  margin-top: 0.75rem;
+  color: var(--muted);
+  font-size: 1.125rem;
+}
+
+.road__body {
+  display: grid;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.road__map svg {
+  width: 100%;
+  max-width: 24rem;
+  margin: 0 auto;
+}
+
+.road__land {
+  fill: var(--land);
+}
+
+#road-dots circle {
+  fill: var(--dots);
+}
+
+.road__lake {
+  fill: var(--lake);
+}
+
+.road__track,
+.road__leg {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.road__track {
+  stroke: var(--route);
+  stroke-width: 3;
+  stroke-dasharray: 1 10;
+}
+
+.road__leg {
+  stroke: var(--ruby);
+  stroke-width: 6;
+}
+
+.road__pin circle {
+  fill: var(--ruby);
+  stroke: var(--surface);
+  stroke-width: 4;
+  transition: fill 0.3s;
+}
+
+.road__pin--main circle {
+  stroke: var(--ink);
+}
+
+.road__pin text {
+  fill: var(--ink);
+  stroke: var(--surface);
+  stroke-width: 6;
+  paint-order: stroke;
+  font: 700 24px var(--display);
+}
+
+.road__pin--main text {
+  font-size: 32px;
+  font-weight: 800;
+}
+
+/* Set by the script while the route has not reached this stop yet. */
+.road__pin.is-ahead circle {
+  fill: var(--route);
+}
+
+.road__stops {
+  display: grid;
+  gap: 2rem;
+}
+
+.road__stop {
+  overflow: hidden;
+  border-radius: 0.5rem;
+  background: var(--cream);
+}
+
+.road__stop img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.road__stop-text {
+  padding: 1.5rem;
+}
+
+.road__date {
+  color: var(--link);
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.road h3 {
+  margin-top: 0.25rem;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.road__place {
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font-size: 1.0625rem;
+}
+
+.road__stop--main {
+  background: var(--night);
+  color: #fff;
+}
+
+.road__stop--main .road__date {
+  color: var(--gold);
+}
+
+.road__stop--main .road__place {
+  color: #ecdcdc;
+}
+
+@media (min-width: 40rem) {
+  .road {
+    padding-inline: 1.5rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .road {
+    padding: 6rem 2rem;
+  }
+
+  .road__head,
+  .road__body {
+    max-width: 76rem;
+  }
+
+  .road__body {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 4rem;
+    margin-top: 3rem;
+  }
+
+  .road__map {
+    position: sticky;
+    top: 5.5rem;
+    align-self: start;
+  }
+
+  .road__map svg {
+    max-width: none;
+    max-height: calc(100svh - 7rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-hero__gem {
+    animation-delay: 0s;
+    animation-duration: 1ms;
+  }
+}
