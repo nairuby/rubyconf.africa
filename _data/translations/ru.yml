@@ -10,6 +10,7 @@ navigation:
   practicalities: "Практическая информация"
   blog: "Блог"
   code_of_conduct: "Кодекс поведения"
+  dark_theme: "Тёмная тема"
 
 conference:
   welcome: "Добро пожаловать на Ruby Conf Africa"

@@ -5,7 +5,7 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background: var(--ink);
+  background: var(--night);
   color: #fff;
 }
 
@@ -100,7 +100,7 @@
 
 .home-hero__secondary:hover {
   background: #fff;
-  color: var(--ink);
+  color: var(--night);
 }
 
 .home-hero__gem {
@@ -164,9 +164,21 @@
 
 /* Road to Nairobi */
 .road {
-  background: #fff;
+  --land: #faf1ee;
+  --dots: #e6c9c3;
+  --lake: #b9d9e6;
+  --route: #c99f98;
+
+  background: var(--surface);
   color: var(--ink);
   padding: 4rem 1rem;
+}
+
+[data-theme="dark"] .road {
+  --land: #432d2d;
+  --dots: #6d4c4a;
+  --lake: #3f6675;
+  --route: #a07570;
 }
 
 .road__head,
@@ -192,7 +204,7 @@
 .road__head p {
   max-width: 36rem;
   margin-top: 0.75rem;
-  color: #5b4a4b;
+  color: var(--muted);
   font-size: 1.125rem;
 }
 
@@ -209,15 +221,15 @@
 }
 
 .road__land {
-  fill: #faf1ee;
+  fill: var(--land);
 }
 
 #road-dots circle {
-  fill: #e6c9c3;
+  fill: var(--dots);
 }
 
 .road__lake {
-  fill: #b9d9e6;
+  fill: var(--lake);
 }
 
 .road__track,
@@ -227,7 +239,7 @@
 }
 
 .road__track {
-  stroke: #c99f98;
+  stroke: var(--route);
   stroke-width: 3;
   stroke-dasharray: 1 10;
 }
@@ -239,7 +251,7 @@
 
 .road__pin circle {
   fill: var(--ruby);
-  stroke: #fff;
+  stroke: var(--surface);
   stroke-width: 4;
   transition: fill 0.3s;
 }
@@ -250,7 +262,7 @@
 
 .road__pin text {
   fill: var(--ink);
-  stroke: #fff;
+  stroke: var(--surface);
   stroke-width: 6;
   paint-order: stroke;
   font: 700 24px var(--display);
@@ -263,7 +275,7 @@
 
 /* Set by the script while the route has not reached this stop yet. */
 .road__pin.is-ahead circle {
-  fill: #c99f98;
+  fill: var(--route);
 }
 
 .road__stops {
@@ -274,7 +286,7 @@
 .road__stop {
   overflow: hidden;
   border-radius: 0.5rem;
-  background: #faf1ee;
+  background: var(--cream);
 }
 
 .road__stop img {
@@ -288,7 +300,7 @@
 }
 
 .road__date {
-  color: #b9151b;
+  color: var(--link);
   font-size: 1.125rem;
   font-weight: 700;
 }
@@ -302,12 +314,12 @@
 
 .road__place {
   margin-top: 0.5rem;
-  color: #5b4a4b;
+  color: var(--muted);
   font-size: 1.0625rem;
 }
 
 .road__stop--main {
-  background: var(--ink);
+  background: var(--night);
   color: #fff;
 }
 

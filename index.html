@@ -38,9 +38,9 @@ bg_class="bg-gray-50"
     {% assign keynote_speakers = site.data.new_remote.speakers | where: "is_keynote", "Yes" %}
     {% if keynote_speakers.size > 0 %}
     <h3 class="band__subhead">{{ translations.home.keynote_title }}</h3>
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6" data-reveal>
+    <div class="portraits" data-reveal>
         {% for speaker in keynote_speakers %}
-        {% include modern/components/speaker-card.liquid speaker=speaker designation="Keynote Speaker" featured=true %}
+        {% include modern/components/speaker-portrait.liquid speaker=speaker %}
         {% endfor %}
     </div>
     {% endif %}
@@ -49,9 +49,9 @@ bg_class="bg-gray-50"
     {% assign regular_speakers = site.data.new_remote.speakers | where: "is_keynote", "No" %}
     {% if regular_speakers.size > 0 %}
     <h3 class="band__subhead">{{ translations.home.featured_speakers_title }}</h3>
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" data-reveal>
+    <div class="portraits" data-reveal>
         {% for speaker in regular_speakers limit: 8 %}
-        {% include modern/components/speaker-card.liquid speaker=speaker designation="Speaker" %}
+        {% include modern/components/speaker-portrait.liquid speaker=speaker %}
         {% endfor %}
     </div>
     {% endif %}

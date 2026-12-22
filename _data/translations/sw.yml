@@ -9,6 +9,7 @@ navigation:
   practicalities: "Mambo ya vitendo"
   blog: "Blogu"
   code_of_conduct: "Kanuni za maadili"
+  dark_theme: "Mandhari meusi"
 
 conference:
   welcome: "Karibu Ruby Conf Africa"
