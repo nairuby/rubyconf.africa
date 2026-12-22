@@ -65,7 +65,10 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: nairuby/rubyconf-africa-archive
+          # Update this commit to publish changes made in the archive repo
+          ref: 69427c2f2ab742607f5d277c1e416ff034eb4c21
           path: .archive
+          persist-credentials: false
       - name: Add archived conferences to the site
         run: |
           cp -r .archive/site/. _site/
