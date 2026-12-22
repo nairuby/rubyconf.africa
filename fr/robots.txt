@@ -1,1 +1,2 @@
 Sitemap: https://rubyconf.africa/sitemap.xml
+Sitemap: https://rubyconf.africa/sitemap-archive.xml
