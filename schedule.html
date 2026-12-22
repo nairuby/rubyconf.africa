@@ -10,26 +10,11 @@ image: "/images/logo/arc_logo_coloured.png"
 current_locale = site.active_lang | default: site.default_lang | default: 'en'
 %} {% assign translations = site.data.translations[current_locale] %}
 
-<!-- Modern Schedule Section -->
-<section class="py-16 bg-white">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <!-- Section Header -->
-    <div class="text-center mb-12">
-      <h1 class="text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
-        {{ translations.schedule_page.conference_schedule }}
-      </h1>
-      <p class="text-xl text-gray-600 max-w-3xl mx-auto">
-        {{ translations.schedule_page.two_days_text }}
-      </p>
-      <div class="flex items-center justify-center gap-2 text-gray-500 mt-4">
-        <i class="fas fa-map-marker-alt"></i>
-        <span>{{ translations.tickets_page.nairobi_kenya }}</span>
-        <span class="w-1 h-1 bg-current rounded-full mx-2"></span>
-        <i class="fas fa-calendar-alt"></i>
-        <span>{{ translations.tickets_page.august_dates }}</span>
-      </div>
-    </div>
+{% include modern/components/page-header.liquid title=translations.schedule_page.conference_schedule lede=translations.schedule_page.two_days_text %}
 
+<!-- Modern Schedule Section -->
+<section class="py-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <!-- Schedule Tabs -->
     <div class="bg-white rounded-lg shadow-lg overflow-hidden">
       <!-- Tab Navigation -->

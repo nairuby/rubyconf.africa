@@ -10,6 +10,11 @@ class ModernJsBundler
   MODERN_JS_DIR = 'assets/modern/js'
   OUTPUT_FILE = 'assets/modern/js/bundle.js'
 
+  # Loaded by the homepage only
+  HOME_OUTPUT_FILE = 'assets/modern/js/home.bundle.js'
+  GSAP_DIR = 'node_modules/gsap/dist'
+  GSAP_FILES = %w[gsap ScrollTrigger SplitText DrawSVGPlugin].freeze
+
   def self.build
     new.build
   end
@@ -34,6 +39,9 @@ class ModernJsBundler
       File.write(OUTPUT_FILE, bundle_content)
 
       puts "✅ Modern JavaScript bundle created successfully at #{OUTPUT_FILE}"
+
+      File.write(HOME_OUTPUT_FILE, build_home_bundle)
+      puts "✅ Homepage JavaScript bundle created successfully at #{HOME_OUTPUT_FILE}"
     rescue StandardError => e
       puts "❌ Error building modern JavaScript: #{e.message}"
       exit 1
@@ -48,6 +56,17 @@ class ModernJsBundler
     raise "File not found: #{file_path}" unless File.exist?(file_path)
 
     File.read(file_path)
+  end
+
+  def build_home_bundle
+    gsap = GSAP_FILES.map do |name|
+      path = File.join(GSAP_DIR, "#{name}.min.js")
+      raise "#{path} not found. Run `pnpm install` first" unless File.exist?(path)
+
+      File.read(path).sub(%r{^//# sourceMappingURL=.*$}, '')
+    end
+
+    [*gsap, read_file('home-motion.js')].join("\n")
   end
 
   def build_bundle_content(navigation_js, main_js)

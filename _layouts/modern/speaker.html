@@ -5,7 +5,7 @@ layout: modern/application
 <!-- Modern Speaker Detail Page with Tailwind CSS -->
 <div class="min-h-screen bg-gray-50">
   <!-- Speaker Hero Section -->
-  <section class="bg-gradient-to-br from-red-600 to-red-800 text-white py-16">
+  <section class="speaker-header py-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
         <!-- Speaker Image -->
@@ -18,7 +18,7 @@ layout: modern/application
             />
             {% if page.speaker.is_keynote == "Yes" or page.speaker.is_keynote == true or page.is_keynote == true %}
             <div
-              class="absolute -top-4 -right-4 bg-yellow-400 text-red-800 px-4 py-2 rounded-full text-sm font-bold shadow-lg"
+              class="absolute -top-4 -right-4 bg-yellow-400 text-gray-900 px-4 py-2 rounded-lg text-sm font-bold shadow-lg"
             >
               <i class="fas fa-star mr-1"></i>
               Keynote Speaker
@@ -42,7 +42,7 @@ layout: modern/application
             {% if page.speaker.github and page.speaker.github != "" %}
             <a
               href="{{ page.speaker.github }}"
-              class="bg-[#1f2937] hover:bg-[#111827] text-white px-4 py-2 rounded-lg transition-all duration-200 flex items-center shadow-lg"
+              class="speaker-header__link"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -52,7 +52,7 @@ layout: modern/application
             {% endif %} {% if page.speaker.linkedin and page.speaker.linkedin != "" %}
             <a
               href="{{ page.speaker.linkedin }}"
-              class="bg-[#2563eb] hover:bg-[#1d4ed8] text-white px-4 py-2 rounded-lg transition-all duration-200 flex items-center shadow-lg"
+              class="speaker-header__link"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -62,7 +62,7 @@ layout: modern/application
             {% endif %} {% if page.speaker.website and page.speaker.website != "" %}
             <a
               href="{{ page.speaker.website }}"
-              class="bg-[#059669] hover:bg-[#047857] text-white px-4 py-2 rounded-lg transition-all duration-200 flex items-center shadow-lg"
+              class="speaker-header__link"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -72,7 +72,7 @@ layout: modern/application
             {% endif %} {% if page.speaker.twitter and page.speaker.twitter != "" %}
             <a
               href="{{ page.speaker.twitter }}"
-              class="bg-black hover:bg-gray-800 text-white px-4 py-2 rounded-lg transition-all duration-200 flex items-center shadow-lg"
+              class="speaker-header__link"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -82,7 +82,7 @@ layout: modern/application
             {% endif %} {% if page.speaker.youtube and page.speaker.youtube != "" %}
             <a
               href="{{ page.speaker.youtube }}"
-              class="bg-[#ff0000] hover:bg-[#cc0000] text-white px-4 py-2 rounded-lg transition-all duration-200 flex items-center shadow-lg"
+              class="speaker-header__link"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -111,7 +111,8 @@ layout: modern/application
       <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
         <div class="p-8">
           <!-- Talk Information -->
-          {% if page.speaker.talk_title %}
+          {% assign talk_title = page.speaker.talk_title | strip %}
+          {% if talk_title != "" %}
           <div class="mb-8">
             <h2 class="text-3xl font-bold text-gray-900 mb-4 flex items-center">
               <i class="fas fa-microphone text-red-600 mr-3"></i>
@@ -167,7 +168,7 @@ layout: modern/application
 
   <!-- Recording Section -->
   {% if page.speaker.recording or page.recording %}
-  <section class="py-16 bg-white">
+  <section class="py-16">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
         <div class="p-8 text-center">

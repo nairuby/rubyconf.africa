@@ -9,19 +9,10 @@ image: "/images/logo/arc_logo_coloured.png"
 {% assign current_locale = site.active_lang | default: site.default_lang | default: 'en' %}
 {% assign translations = site.data.translations[current_locale] %}
 
-<!-- Hero Section -->
-<!-- Hero Section -->
-{% include modern/components/hero-section.liquid 
-   title=translations.code_of_conduct_page.hero_title
-   subtitle=translations.code_of_conduct_page.hero_subtitle
-   description=translations.code_of_conduct_page.hero_description
-   cta_text=translations.footer.contact_us
-   cta_link="/contact"
-   background_image="/images/conference.jpg"
-%}
+{% include modern/components/page-header.liquid title=translations.code_of_conduct_page.hero_title lede=translations.code_of_conduct_page.hero_description %}
 
 <!-- Main Content -->
-<div class="bg-white py-16">
+<div class="py-16">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="prose prose-lg max-w-none">
       <!-- Commitment Section -->

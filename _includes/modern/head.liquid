@@ -19,6 +19,9 @@
 	<link rel="icon" type="image/png" sizes="192x192" href="{{ '/images/favicons/android-chrome-192x192.png' | prepend: site.baseurl }}"/>
 	<link rel="icon" type="image/png" sizes="512x512" href="{{ '/images/favicons/android-chrome-512x512.png' | prepend: site.baseurl }}"/>
 
+	<!-- Heading font -->
+	<link rel="preload" {% static_href %}href="{{ site.baseurl }}/assets/modern/fonts/archivo-latin.woff2"{% endstatic_href %} as="font" type="font/woff2" crossorigin>
+
 	<!-- Modern Tailwind CSS -->
 	<link href="{{ site.baseurl }}/assets/modern/css/main.css" rel="stylesheet" />
 	

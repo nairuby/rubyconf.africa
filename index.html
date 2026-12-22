@@ -11,19 +11,10 @@ year: 2027
 {% assign translations = site.data.translations[current_locale] %}
 
 <!-- Modern Hero Section -->
-{% include modern/components/hero-section.liquid
-title=translations.home.hero_title
-subtitle=translations.home.hero_subtitle
-date=translations.home.hero_date
-location=translations.home.hero_location
-primary_cta_text=translations.speakers_page.submit_proposal
-primary_cta_link=site.data.conference.info.cfp_url
-secondary_cta_text=translations.home.learn_more
-secondary_cta_link="/about-us"
-%}
+{% include modern/components/home-hero.liquid %}
 
 <!-- Events & Key Dates Section -->
-{% include modern/components/events-section.liquid %}
+{% include modern/components/road-to-nairobi.liquid %}
 
 <!-- About Section -->
 {% include modern/components/content-section.liquid
@@ -34,52 +25,38 @@ content=translations.home.about_content
 image="/images/conference.jpg"
 image_alt="Ruby Conference Africa"
 image_first=false
+bg_class="bg-gray-50"
 %}
 
 <!-- Speakers Section -->
-<section class="py-20 bg-gradient-to-br from-gray-50 to-gray-100">
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="text-center mb-16">
-        <h2 class="text-4xl lg:text-5xl font-bold text-gray-900 mb-6">{{ translations.home.speakers_title }}</h2>
-        <p class="text-xl text-gray-600 max-w-3xl mx-auto">{{ translations.home.speakers_subtitle }}</p>
-    </div>
+<section class="band band--white">
+<div class="band__inner">
+    <h2>{{ translations.home.speakers_title }}</h2>
+    <p class="band__lede">{{ translations.home.speakers_subtitle }}</p>
 
     <!-- Keynote Speakers -->
     {% assign keynote_speakers = site.data.new_remote.speakers | where: "is_keynote", "Yes" %}
     {% if keynote_speakers.size > 0 %}
-    <div class="mb-16">
-        <h3 class="text-2xl font-bold text-red-600 mt-4 mb-8 text-center">{{ translations.home.keynote_title }}</h3>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-            {% for speaker in keynote_speakers %}
-            {% include modern/components/speaker-card.liquid speaker=speaker designation="Keynote Speaker" featured=true
-            %}
-            {% endfor %}
-        </div>
+    <h3 class="band__subhead">{{ translations.home.keynote_title }}</h3>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6" data-reveal>
+        {% for speaker in keynote_speakers %}
+        {% include modern/components/speaker-card.liquid speaker=speaker designation="Keynote Speaker" featured=true %}
+        {% endfor %}
     </div>
     {% endif %}
 
     <!-- Regular Speakers -->
     {% assign regular_speakers = site.data.new_remote.speakers | where: "is_keynote", "No" %}
     {% if regular_speakers.size > 0 %}
-    <div>
-        <h3 class="text-2xl font-bold text-red-600 mt-4 mb-8 text-center">{{ translations.home.featured_speakers_title
-            }}</h3>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {% for speaker in regular_speakers limit: 6 %}
-            {% include modern/components/speaker-card.liquid speaker=speaker designation="Speaker" %}
-            {% endfor %}
-        </div>
+    <h3 class="band__subhead">{{ translations.home.featured_speakers_title }}</h3>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" data-reveal>
+        {% for speaker in regular_speakers limit: 8 %}
+        {% include modern/components/speaker-card.liquid speaker=speaker designation="Speaker" %}
+        {% endfor %}
     </div>
     {% endif %}
 
-    <!-- View All Speakers Button -->
-    <div class="text-center mt-12">
-        <a href="/speakers"
-           class="inline-flex items-center px-8 py-4 border border-transparent text-lg font-medium rounded-lg text-white bg-red-600 hover:bg-red-700 transform hover:scale-105 transition-all duration-200 shadow-lg hover:shadow-xl">
-            {{ translations.home.view_all_speakers }}
-            <i class="fas fa-arrow-right ml-3"></i>
-        </a>
-    </div>
+    <a href="/speakers" class="band__cta">{{ translations.home.view_all_speakers }}</a>
 </div>
 </section>
 <!-- End Speakers Section -->
@@ -88,42 +65,29 @@ image_first=false
 {% include modern/components/venue-section.liquid %}
 
 <!-- Why Attend -->
-{% capture why_attend_content %}
-<ul class='space-y-4 text-left max-w-3xl mx-auto'>
-    <li class='flex items-start'>
-        <i class='fas fa-users text-red-600 mt-1 mr-3'></i>
+<section class="band band--ink">
+<div class="band__inner reasons">
+    <h2>{{ translations.home.why_attend_title }}</h2>
+    <dl data-reveal>
         <div>
-            <strong>{{ translations.home.networking_title }}</strong> {{ translations.home.networking_desc }}
+            <dt>{{ translations.home.networking_title | remove: ":" | remove: "：" | strip }}</dt>
+            <dd>{{ translations.home.networking_desc }}</dd>
         </div>
-    </li>
-    <li class='flex items-start'>
-        <i class='fas fa-chalkboard-teacher text-red-600 mt-1 mr-3'></i>
         <div>
-            <strong>{{ translations.home.masterclasses_title }}</strong> {{ translations.home.masterclasses_desc }}
+            <dt>{{ translations.home.masterclasses_title | remove: ":" | remove: "：" | strip }}</dt>
+            <dd>{{ translations.home.masterclasses_desc }}</dd>
         </div>
-    </li>
-    <li class='flex items-start'>
-        <i class='fas fa-brain text-red-600 mt-1 mr-3'></i>
         <div>
-            <strong>{{ translations.home.expand_knowledge_title }}</strong> {{ translations.home.expand_knowledge_desc
-            }}
+            <dt>{{ translations.home.expand_knowledge_title | remove: ":" | remove: "：" | strip }}</dt>
+            <dd>{{ translations.home.expand_knowledge_desc }}</dd>
         </div>
-    </li>
-    <li class='flex items-start'>
-        <i class='fas fa-lightbulb text-red-600 mt-1 mr-3'></i>
         <div>
-            <strong>{{ translations.home.exhibitions_title }}</strong> {{ translations.home.exhibitions_desc }}
+            <dt>{{ translations.home.exhibitions_title | remove: ":" | remove: "：" | strip }}</dt>
+            <dd>{{ translations.home.exhibitions_desc }}</dd>
         </div>
-    </li>
-</ul>
-{% endcapture %}
-
-{% include modern/components/content-section.liquid
-layout="centered"
-bg_class="bg-gray-50"
-title=translations.home.why_attend_title
-content=why_attend_content
-%}
+    </dl>
+</div>
+</section>
 
 <!-- Featured Speaker -->
 <section class="py-16 bg-white" style="display: none;">
@@ -220,3 +184,5 @@ content=why_attend_content
 {% include modern/components/sponsor-section.liquid title="Previous Sponsors" description="We celebrate our Previous Sponsors and Partners for their past invaluable support! 🗓️" category="previous" %}
 
 <!--End Sponsor Section-->
+
+<script src="{{ site.baseurl }}/assets/modern/js/home.bundle.js" defer></script>

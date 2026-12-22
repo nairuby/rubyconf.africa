@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@import "./theme-2027.css";
+@import "./home.css";
 
 /* Custom Components */
 @layer components {

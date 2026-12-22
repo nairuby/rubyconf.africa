@@ -6,6 +6,9 @@ description: "Learn about Ruby Conf, our mission to connect Ruby developers in A
 image: "/images/logo/arc_logo_coloured.png"
 ---
 
+{% assign translations = site.data.translations[site.active_lang] %}
+{% include modern/components/page-header.liquid title=translations.navigation.about %}
+
 <!-- About Conference Section -->
 {% include modern/components/content-section.liquid 
    layout="two-column"

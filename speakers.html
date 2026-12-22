@@ -11,15 +11,7 @@ image: "/images/logo/arc_logo_coloured.png"
 
 <!-- Modern Speakers Page with Tailwind CSS -->
 <div class="min-h-screen bg-gray-50">
-    <!-- Hero Section -->
-    <section class="bg-gradient-to-br from-red-600 to-red-800 text-white py-16">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h1 class="text-4xl md:text-6xl font-bold mb-6">{{ translations.speakers_page.our_speakers }}</h1>
-            <p class="text-xl md:text-2xl text-red-100 max-w-3xl mx-auto leading-relaxed">
-                {{ translations.speakers_page.meet_lineup }}
-            </p>
-        </div>
-    </section>
+    {% include modern/components/page-header.liquid title=translations.speakers_page.our_speakers lede=translations.speakers_page.meet_lineup %}
 
     <!-- Speakers Grid -->
     {% assign current_year = site.current_year | default: 2027 %}
