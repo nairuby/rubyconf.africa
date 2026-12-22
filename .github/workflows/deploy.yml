@@ -60,6 +60,16 @@ jobs:
       - name: Install and Build 🔧
         run: |
           bundle exec jekyll build
+      # Checked out after the build so Jekyll does not process the archived pages
+      - name: Fetch archived conferences 🗄️
+        uses: actions/checkout@v4
+        with:
+          repository: nairuby/rubyconf-africa-archive
+          path: .archive
+      - name: Add archived conferences to the site
+        run: |
+          cp -r .archive/site/. _site/
+          python3 .archive/tools/redirects.py .archive/site _site
       - name: Deploy 🚀
         if: github.event_name != 'pull_request'
         uses: JamesIves/github-pages-deploy-action@v4
