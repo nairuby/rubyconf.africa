@@ -273,7 +273,7 @@ contact_page:
   sponsorship_text: "Ruby Conf Africa 2027をサポートしたいですか？スポンサー機会についてご覧ください。"
   contact_sponsorship: "スポンサーシップについてお問い合わせ →"
   tickets_registration: "チケットと登録"
-  tickets_text: "Ruby Conf Africa 2027のチケットは近日発売予定です！更新をお待ちください。"
+  tickets_text: "Ruby Conf Africa 2027のホリデーチケットを販売中です。"
   buy_ticket: "チケットを購入 →"
   community: "コミュニティ"
   community_text: "アフリカRubyコミュニティに参加して、仲間の開発者と繋がりましょう。"
@@ -308,7 +308,13 @@ schedule_page:
   schedule_coming_soon: "スケジュールは近日公開！更新をお楽しみに。"
   keynote: "基調講演"
 
+about_page:
+  seo_title: "Ruby Conf Africa 2027について"
+  seo_description: "Ruby Conf、アフリカのRuby開発者をつなぐという私たちの使命、チーム、そしてコミュニティへの参加方法をご紹介します。"
+
 tickets_page:
+  seo_title: "Ruby Conf Africa 2027 チケット"
+  seo_description: "2027年5月21日〜22日にケニア・ナイロビのSarit Expo Centreで開催されるRuby Conf Africa 2027のチケットを購入できます。2日間のRubyトークに、コーヒー、ランチ、カンファレンス資料が含まれます。"
   title: "チケット"
   description: "Ruby Conf Africa 2027のチケットを入手しましょう。"
   get_tickets_for: "Ruby Conf Africa 2027の<br>チケットを入手"
@@ -343,6 +349,10 @@ tickets_page:
   buy_full_pass: "フルパスを購入"
   buy_normal_pass: "ノーマルパスを購入"
   buy_early_bird: "早期割引コミュニティチケットを購入"
+  holiday_ticket: "ホリデーチケット"
+  holiday_ticket_desc: "ホリデーチケットパス"
+  buy_holiday_ticket: "ホリデーチケットを購入"
+  view_all_tickets: "すべてのチケットを見る"
   buy_group_pass: "グループパスを購入"
   three_full_pass: "フルパスチケット3枚"
   two_day_party: "2日間カンファレンス＋ネットワーキングパーティー"

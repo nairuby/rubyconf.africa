@@ -272,7 +272,7 @@ contact_page:
   sponsorship_text: "Want to support Ruby Conf Africa 2027? Learn about our sponsorship opportunities."
   contact_sponsorship: "Contact Us About Sponsorship →"
   tickets_registration: "Tickets & Registration"
-  tickets_text: "Tickets for Ruby Conf Africa 2027 will be available soon! Stay tuned."
+  tickets_text: "Holiday tickets for Ruby Conf Africa 2027 are on sale now."
   buy_ticket: "Buy Tickets →"
   community: "Community"
   community_text: "Join the African Ruby Community and connect with fellow developers."
@@ -307,7 +307,13 @@ schedule_page:
   schedule_coming_soon: "Schedule coming soon! Stay tuned for updates."
   keynote: "Keynote"
 
+about_page:
+  seo_title: "About Ruby Conf Africa 2027"
+  seo_description: "Learn about Ruby Conf, our mission to connect Ruby developers in Africa, our team, and how to get involved in this vibrant community."
+
 tickets_page:
+  seo_title: "Tickets for Ruby Conf Africa 2027"
+  seo_description: "Buy tickets for Ruby Conf Africa 2027, May 21-22 at the Sarit Expo Centre in Nairobi, Kenya. Two days of Ruby talks, with coffee, lunch and conference materials included."
   title: "Tickets"
   description: "Get your tickets for Ruby Conf Africa 2027."
   get_tickets_for: "Get your tickets for<br>Ruby Conf Africa 2027"
@@ -342,6 +348,10 @@ tickets_page:
   buy_full_pass: "Buy Full Pass"
   buy_normal_pass: "Buy Normal Pass"
   buy_early_bird: "Buy Early bird Community Tickets"
+  holiday_ticket: "Holiday Tickets"
+  holiday_ticket_desc: "Holiday tickets pass"
+  buy_holiday_ticket: "Buy Holiday Tickets"
+  view_all_tickets: "See all tickets"
   buy_group_pass: "Buy Group Pass"
   three_full_pass: "3 Full Pass Tickets"
   two_day_party: "2-Day Conference + Networking Party"

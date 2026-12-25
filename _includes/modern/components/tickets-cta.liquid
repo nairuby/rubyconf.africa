@@ -1,0 +1,11 @@
+<!-- Closing band that sends visitors to the Tickets page. -->
+{% assign cta_lang = site.active_lang | default: site.default_lang | default: 'en' %}
+{% assign cta_t = site.data.translations[cta_lang] %}
+
+<section class="band band--ink">
+  <div class="band__inner">
+    <h2>{{ cta_t.tickets_page.ready_to_join }}</h2>
+    <p class="tickets-cta__text">{{ cta_t.tickets_page.dont_miss_out }}</p>
+    <a class="band__cta" href="{{ site.baseurl }}/tickets">{{ cta_t.home.ticket }}</a>
+  </div>
+</section>

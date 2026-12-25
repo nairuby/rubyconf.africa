@@ -1,3 +1,16 @@
+{% comment %}
+  Titles and descriptions: a page names its block of _data/translations with "translation:" in its front matter.
+  Pages without one, such as speaker pages, use their own title and description.
+{% endcomment %}
+{% assign head_lang = site.active_lang | default: site.default_lang | default: 'en' %}
+{% assign head_t = site.data.translations[head_lang][page.translation] %}
+{% assign head_title = head_t.seo_title | default: head_t.title | default: page.title | default: "Ruby Conf Africa 2027" %}
+{% assign head_description = head_t.seo_description | default: head_t.description | default: page.description | default: site.data.translations[head_lang].home.seo_description %}
+{% assign head_path = page.url | replace: "/index.html", "/" %}
+{% assign head_prefix = "" %}
+{% if head_lang != site.default_lang %}{% assign head_prefix = head_lang | prepend: "/" %}{% endif %}
+{% assign head_url = site.url | append: site.baseurl | append: head_prefix | append: head_path %}
+{% assign share_image = "https://rubyconf.africa/images/og_rubyconf2.png" %}
 <head>
 	<meta charset="utf-8"/>
 	<!-- Theme: the visitor's choice, otherwise their device setting. Set here so the page never flashes. -->
@@ -9,8 +22,16 @@
 			document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
 		})();
 	</script>
-	<title>{{ page.title | default: "Ruby Conf Africa 2027 - Leading Ruby Developers Conference in Nairobi, Kenya" }}</title>
-	<meta name="description" content="{{ page.description | default: "Join us on May 21 - 22, 2027, for Ruby Conference Africa in Nairobi, Kenya. Connect with leading Ruby developers, learn from insightful sessions, and explore the latest trends in Ruby development." }}"/>
+	<title>{{ head_title | escape }}</title>
+	<meta name="description" content="{{ head_description | escape }}"/>
+	{% if page.url == "/404.html" %}
+	<meta name="robots" content="noindex"/>
+	{% else %}
+	<link rel="canonical" href="{{ head_url }}"/>
+	<!-- Keep hreflang right before href: jekyll-polyglot uses it to leave the default language's links alone. -->
+	{% for lang in site.languages %}{% if lang == site.default_lang %}{% assign lang_prefix = "" %}{% else %}{% assign lang_prefix = lang | prepend: "/" %}{% endif %}<link rel="alternate" hreflang="{{ lang }}" href="{{ site.url }}{{ site.baseurl }}{{ lang_prefix }}{{ head_path }}"/>
+	{% endfor %}<link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ site.baseurl }}{{ head_path }}"/>
+	{% endif %}
 
 	<!-- Favicon -->
 	<link rel="icon" href="{{ '/images/favicons/favicon.ico' | prepend: site.baseurl }}" type="image/x-icon"/>
@@ -47,20 +68,20 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 
 	<!-- Open Graph meta tags -->
-	<meta property="og:title" content="{{ page.title | default: 'Ruby Conf Africa 2027' }}"/>
-	<meta property="og:description" content="{{ page.description | default: 'Join us on the 21st to 22nd May 2027, as leading Ruby developers from around the world come together in Nairobi, Kenya, to share, inspire, and learn.' }}"/>
-	<meta property="og:image" content="https://rubyconf.africa/images/og_rubyconf2.png"/>
-	<meta property="og:url" content="{{ page.url | absolute_url | default: site.url }}"/>
+	<meta property="og:title" content="{{ head_title | escape }}"/>
+	<meta property="og:description" content="{{ head_description | escape }}"/>
+	<meta property="og:image" content="{{ share_image }}"/>
+	<meta property="og:url" content="{{ head_url }}"/>
 	<meta property="og:type" content="website"/>
 	<meta property="og:site_name" content="Ruby Conf Africa 2027"/>
 
 	<!-- Twitter meta tags -->
 	<meta name="twitter:card" content="summary_large_image"/>
 	<meta property="twitter:domain" content="rubyconf.africa">
-	<meta property="twitter:url" content="https://rubyconf.africa">
-	<meta name="twitter:title" content="{{ page.title | default: 'Ruby Conf Africa 2027: Connect, Learn, & Grow with Ruby' }}"/>
-	<meta name="twitter:description" content="{{ page.description | default: 'Join leading Ruby developers in Nairobi, Kenya on May 21 - 22, 2027 for Ruby Conf Africa. Share knowledge, gain inspiration, and network within the vibrant Ruby community.' }}"/>
-	<meta name="twitter:image" content="https://rubyconf.africa/images/og_rubyconf2.png"/>
+	<meta property="twitter:url" content="{{ head_url }}">
+	<meta name="twitter:title" content="{{ head_title | escape }}"/>
+	<meta name="twitter:description" content="{{ head_description | escape }}"/>
+	<meta name="twitter:image" content="{{ share_image }}"/>
 
 	<!-- JSON-LD -->
 	<script type="application/ld+json">
@@ -68,8 +89,8 @@
 			"@context": "https://schema.org",
 			"@type": "Event",
 			"name": "Ruby Conf Africa 2027",
-			"description": "{{ page.description | default: "Join us on May 21 - 22, 2027, for Ruby Conference Africa in Nairobi, Kenya. Connect with leading Ruby developers, learn from insightful sessions, and explore the latest trends in Ruby development." }}",
-			"image": "{{ page.image | prepend: site.baseurl | default: 'https://rubyconf.africa/images/logo/arc_logo_coloured.png' }}",
+			"description": {{ site.data.translations[head_lang].home.seo_description | jsonify }},
+			"image": "{{ share_image }}",
 			"startDate": "2027-05-21T09:00",
 			"endDate": "2027-05-22",
 			"eventStatus": "https://schema.org/EventScheduled",
@@ -82,7 +103,19 @@
 					"addressLocality": "Nairobi",
 					"addressCountry": "KE"
 				}
-			}
+			},
+			"offers": [
+				{% for ticket in site.data.conference.info.tickets %}
+				{
+					"@type": "Offer",
+					"name": {{ site.data.translations[head_lang].tickets_page[ticket.name] | jsonify }},
+					"price": "{{ ticket.price | remove: "," }}",
+					"priceCurrency": "KES",
+					"availability": "https://schema.org/InStock",
+					"url": "{{ site.data.conference.info.tickets_url }}/orders/new?ticket_id={{ ticket.id }}"
+				}{% unless forloop.last %},{% endunless %}
+				{% endfor %}
+			]
 		}
 	</script>
 </head>

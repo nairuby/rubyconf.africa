@@ -207,4 +207,28 @@ exclude:
   - vendor/cache/
   - vendor/gems/
   - vendor/ruby/
-  - tickets.html
+  # Output of `make build`
+  - public/
+
+# Error pages stay out of sitemap.xml
+defaults:
+  - scope:
+      path: "error-page.html"
+    values:
+      sitemap: false
+  - scope:
+      path: "2025/404.html"
+    values:
+      sitemap: false
+  - scope:
+      path: "2025/error-page.html"
+    values:
+      sitemap: false
+  - scope:
+      path: "2026/404.html"
+    values:
+      sitemap: false
+  - scope:
+      path: "2026/error-page.html"
+    values:
+      sitemap: false

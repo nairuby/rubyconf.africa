@@ -273,7 +273,7 @@ contact_page:
   sponsorship_text: "Хотите поддержать Ruby Conf Africa 2027? Узнайте о наших возможностях для спонсоров."
   contact_sponsorship: "Свяжитесь с нами по вопросам спонсорства →"
   tickets_registration: "Билеты и регистрация"
-  tickets_text: "Билеты на Ruby Conf Africa 2027 скоро поступят в продажу! Следите за обновлениями."
+  tickets_text: "Праздничные билеты на Ruby Conf Africa 2027 уже в продаже."
   buy_ticket: "Купить билет →"
   community: "Сообщество"
   community_text: "Присоединяйтесь к Африканскому Ruby-сообществу и общайтесь с коллегами-разработчиками."
@@ -308,7 +308,13 @@ schedule_page:
   schedule_coming_soon: "Расписание скоро появится! Следите за обновлениями."
   keynote: "Ключевой доклад"
 
+about_page:
+  seo_title: "О конференции Ruby Conf Africa 2027"
+  seo_description: "Узнайте о Ruby Conf, нашей миссии объединять Ruby-разработчиков Африки, нашей команде и о том, как стать частью сообщества."
+
 tickets_page:
+  seo_title: "Билеты на Ruby Conf Africa 2027"
+  seo_description: "Купите билеты на Ruby Conf Africa 2027, 21–22 мая в Sarit Expo Centre, Найроби, Кения. Два дня докладов о Ruby, кофе, обед и материалы конференции включены."
   title: "Билеты"
   description: "Приобретите билеты на Ruby Conf Africa 2027."
   get_tickets_for: "Приобретите билеты на<br>Ruby Conf Africa 2027"
@@ -343,6 +349,10 @@ tickets_page:
   buy_full_pass: "Купить полный пропуск"
   buy_normal_pass: "Купить обычный пропуск"
   buy_early_bird: "Купить ранние билеты для сообщества"
+  holiday_ticket: "Праздничные билеты"
+  holiday_ticket_desc: "Пропуск по праздничному билету"
+  buy_holiday_ticket: "Купить праздничный билет"
+  view_all_tickets: "Все билеты"
   buy_group_pass: "Купить групповой пропуск"
   three_full_pass: "3 билета с полным пропуском"
   two_day_party: "2 дня конференции + вечеринка для нетворкинга"

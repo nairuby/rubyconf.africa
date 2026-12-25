@@ -1,5 +1,6 @@
 ---
 layout: modern/application
+translation: home
 title: "Ruby Conf Africa 2027"
 name: "Ruby Conf Africa 2027"
 description: "Join us on May 21-22, 2027, for Ruby Conference Africa in Nairobi, Kenya. Connect with leading Ruby developers, learn from insightful sessions, and explore the latest trends in Ruby development."
@@ -67,7 +68,10 @@ bg_class="bg-gray-50"
 <!-- Why Attend -->
 <section class="band band--ink">
 <div class="band__inner reasons">
-    <h2>{{ translations.home.why_attend_title }}</h2>
+    <div>
+        <h2>{{ translations.home.why_attend_title }}</h2>
+        <a class="band__cta" href="{{ site.baseurl }}/tickets">{{ translations.home.ticket }}</a>
+    </div>
     <dl data-reveal>
         <div>
             <dt>{{ translations.home.networking_title | remove: ":" | remove: "：" | strip }}</dt>

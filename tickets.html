@@ -1,7 +1,9 @@
 ---
 layout: modern/application
-title: "Tickets"
-description: "Get your tickets for Ruby Conf Africa 2027."
+translation: tickets_page
+title: "Tickets for Ruby Conf Africa 2027"
+description: "Buy tickets for Ruby Conf Africa 2027, May 21-22 at the Sarit Expo Centre in Nairobi, Kenya. Two days of Ruby talks, with coffee, lunch and conference materials included."
+permalink: /tickets
 ---
 
 {% assign current_locale = site.active_lang | default: site.default_lang | default: 'en' %}
@@ -9,13 +11,10 @@ description: "Get your tickets for Ruby Conf Africa 2027."
 {% assign t = translations.tickets_page %}
 
 {% comment %}
-  This page is not published yet: tickets.html is in the exclude list of _config.yml.
-  Before publishing it, change tickets_url to the 2027 event and check every price below.
+  The cards come from "tickets" in _data/conference/info.yml. Keep that list the same as
+  the tickets on sale at tickets_url.
 {% endcomment %}
-{% assign tickets_url = "https://tickets.rubyconf.africa/events/ruby-conf-africa-2026/" %}
-
-<link rel="stylesheet" type="text/css" href="https://tickets.rubyconf.africa/widget/v1.css">
-<script type="text/javascript" src="https://tickets.rubyconf.africa/widget/v1.en.js" async></script>
+{% assign tickets_url = site.data.conference.info.tickets_url %}
 
 {% include modern/components/page-header.liquid title=t.title lede=t.join_biggest %}
 
@@ -25,67 +24,25 @@ description: "Get your tickets for Ruby Conf Africa 2027."
     <p class="band__lede">{{ t.select_ticket }}</p>
 
     <div class="passes">
-      <article class="pass pass--full">
-        <div>
-          <h3>{{ t.full_pass }}</h3>
-          <p>{{ t.full_pass_desc }}</p>
-        </div>
-        <ul>
-          {% assign features = "two_day_access,networking_party_access,all_main_stage,coffee_lunch_dinner,premium_swag,vip_networking" | split: "," %}
-          {% for key in features %}<li>{{ t[key] }}</li>
-          {% endfor %}
-        </ul>
-        <div class="pass__buy">
-          <p><strong>KSH 3,500</strong> <span>~$27 {{ t.per_attendee }}</span></p>
-          <a class="pretix-button band__cta" href="{{ tickets_url }}">{{ t.buy_full_pass }}</a>
-        </div>
-      </article>
+      {% for ticket in site.data.conference.info.tickets %}
       <article class="pass">
         <div>
-          <h3>{{ t.normal_pass }}</h3>
-          <p>{{ t.normal_pass_desc }}</p>
+          <h3>{{ t[ticket.name] }}</h3>
+          <p>{{ t[ticket.description] }}</p>
         </div>
         <ul>
-          {% assign features = "two_day_access,all_main_stage,coffee_lunch,conference_materials" | split: "," %}
-          {% for key in features %}<li>{{ t[key] }}</li>
+          {% for key in ticket.includes %}<li>{{ t[key] }}</li>
           {% endfor %}
         </ul>
         <div class="pass__buy">
-          <p><strong>KSH 1,500</strong> <span>~$13 {{ t.per_attendee }}</span></p>
-          <a class="pretix-button band__cta" href="{{ tickets_url }}">{{ t.buy_normal_pass }}</a>
+          <p><strong>KSH {{ ticket.price }}</strong> <span>{{ t.per_attendee }}</span></p>
+          <a class="band__cta" href="{{ tickets_url }}/orders/new?ticket_id={{ ticket.id }}" target="_blank" rel="noopener noreferrer">{{ t[ticket.button] }}</a>
         </div>
       </article>
-      <article class="pass">
-        <div>
-          <h3>{{ t.early_bird_community }}</h3>
-          <p>{{ t.early_bird_desc }}</p>
-        </div>
-        <ul>
-          {% assign features = "two_day_access,all_main_stage,coffee_lunch,conference_materials" | split: "," %}
-          {% for key in features %}<li>{{ t[key] }}</li>
-          {% endfor %}
-        </ul>
-        <div class="pass__buy">
-          <p><strong>KSH 1,000</strong> <span>~$13 {{ t.per_attendee }}</span></p>
-          <a class="pretix-button band__cta" href="{{ tickets_url }}">{{ t.buy_early_bird }}</a>
-        </div>
-      </article>
-      <article class="pass" style="display: none;">
-        <div>
-          <h3>{{ t.group_pass }}</h3>
-          <p>{{ t.group_pass_desc }}</p>
-        </div>
-        <ul>
-          {% assign features = "three_full_pass,two_day_party,all_meals,premium_swag_all,group_seating" | split: "," %}
-          {% for key in features %}<li>{{ t[key] }}</li>
-          {% endfor %}
-        </ul>
-        <div class="pass__buy">
-          <p><strong>KSH 9,000</strong> <span>~$70 {{ t.for_3_people }}</span></p>
-          <a class="pretix-button band__cta" href="{{ tickets_url }}">{{ t.buy_group_pass }}</a>
-        </div>
-      </article>
+      {% endfor %}
     </div>
+
+    <p class="passes__all"><a href="{{ tickets_url }}" target="_blank" rel="noopener noreferrer">{{ t.view_all_tickets }}</a></p>
   </div>
 </section>
 
@@ -95,12 +52,12 @@ description: "Get your tickets for Ruby Conf Africa 2027."
     <dl class="included">
       <div><dt>{{ t.networking_300 }}</dt><dd>{{ t.networking_300_desc }}</dd></div>
       <div><dt>{{ t.expert_talks }}</dt><dd>{{ t.expert_talks_desc }}</dd></div>
-      <div><dt>{{ t.networking_party_title }}</dt><dd>{{ t.networking_party_desc }}</dd></div>
-      <div><dt>{{ t.epic_swag }}</dt><dd>{{ t.epic_swag_desc }}</dd></div>
     </dl>
   </div>
 </section>
 
+{% comment %} Hidden until the refund, student discount, payment and recording answers are confirmed for 2027. {% endcomment %}
+{% if false %}
 <section class="band">
   <div class="band__inner questions">
     <h2>{{ t.faq_title }}</h2>
@@ -124,3 +81,4 @@ description: "Get your tickets for Ruby Conf Africa 2027."
     </div>
   </div>
 </section>
+{% endif %}
