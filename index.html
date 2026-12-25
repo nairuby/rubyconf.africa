@@ -2,7 +2,17 @@
 <html
   lang="en"
 >
-  <head>
+  
+
+
+
+
+
+
+
+
+
+<head>
 	<meta charset="utf-8"/>
 	<!-- Theme: the visitor's choice, otherwise their device setting. Set here so the page never flashes. -->
 	<script>
@@ -13,8 +23,18 @@
 			document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
 		})();
 	</script>
-	<title>Ruby Conf Africa 2027</title>
+	<title>Ruby Conf Africa 2027—Leading Ruby Developers Conference in Nairobi, Kenya</title>
 	<meta name="description" content="Join us on May 21-22, 2027, for Ruby Conference Africa in Nairobi, Kenya. Connect with leading Ruby developers, learn from insightful sessions, and explore the latest trends in Ruby development."/>
+	
+	<link rel="canonical" href="https://rubyconf.africa/"/>
+	<!-- Keep hreflang right before href: jekyll-polyglot uses it to leave the default language's links alone. -->
+	<link rel="alternate" hreflang="en" href="https://rubyconf.africa/"/>
+	<link rel="alternate" hreflang="fr" href="https://rubyconf.africa/fr/"/>
+	<link rel="alternate" hreflang="sw" href="https://rubyconf.africa/sw/"/>
+	<link rel="alternate" hreflang="ja" href="https://rubyconf.africa/ja/"/>
+	<link rel="alternate" hreflang="ru" href="https://rubyconf.africa/ru/"/>
+	<link rel="alternate" hreflang="x-default" href="https://rubyconf.africa/"/>
+	
 
 	<!-- Favicon -->
 	<link rel="icon" href="/images/favicons/favicon.ico" type="image/x-icon"/>
@@ -65,7 +85,7 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 
 	<!-- Open Graph meta tags -->
-	<meta property="og:title" content="Ruby Conf Africa 2027"/>
+	<meta property="og:title" content="Ruby Conf Africa 2027—Leading Ruby Developers Conference in Nairobi, Kenya"/>
 	<meta property="og:description" content="Join us on May 21-22, 2027, for Ruby Conference Africa in Nairobi, Kenya. Connect with leading Ruby developers, learn from insightful sessions, and explore the latest trends in Ruby development."/>
 	<meta property="og:image" content="https://rubyconf.africa/images/og_rubyconf2.png"/>
 	<meta property="og:url" content="https://rubyconf.africa/"/>
@@ -75,8 +95,8 @@
 	<!-- Twitter meta tags -->
 	<meta name="twitter:card" content="summary_large_image"/>
 	<meta property="twitter:domain" content="rubyconf.africa">
-	<meta property="twitter:url" content="https://rubyconf.africa">
-	<meta name="twitter:title" content="Ruby Conf Africa 2027"/>
+	<meta property="twitter:url" content="https://rubyconf.africa/">
+	<meta name="twitter:title" content="Ruby Conf Africa 2027—Leading Ruby Developers Conference in Nairobi, Kenya"/>
 	<meta name="twitter:description" content="Join us on May 21-22, 2027, for Ruby Conference Africa in Nairobi, Kenya. Connect with leading Ruby developers, learn from insightful sessions, and explore the latest trends in Ruby development."/>
 	<meta name="twitter:image" content="https://rubyconf.africa/images/og_rubyconf2.png"/>
 
@@ -87,7 +107,7 @@
 			"@type": "Event",
 			"name": "Ruby Conf Africa 2027",
 			"description": "Join us on May 21-22, 2027, for Ruby Conference Africa in Nairobi, Kenya. Connect with leading Ruby developers, learn from insightful sessions, and explore the latest trends in Ruby development.",
-			"image": "/images/logo/arc_logo_coloured.png",
+			"image": "https://rubyconf.africa/images/og_rubyconf2.png",
 			"startDate": "2027-05-21T09:00",
 			"endDate": "2027-05-22",
 			"eventStatus": "https://schema.org/EventScheduled",
@@ -100,7 +120,19 @@
 					"addressLocality": "Nairobi",
 					"addressCountry": "KE"
 				}
-			}
+			},
+			"offers": [
+				
+				{
+					"@type": "Offer",
+					"name": "Holiday Tickets",
+					"price": "500",
+					"priceCurrency": "KES",
+					"availability": "https://schema.org/InStock",
+					"url": "https://tickets.rubyconf.africa/events/ruby-conf-africa-2027/orders/new?ticket_id=15dILp"
+				}
+				
+			]
 		}
 	</script>
 </head>
@@ -123,7 +155,7 @@
       <a href="/schedule.html" style="display: none" >Schedule</a>
       <a href="/about-us.html" >About</a>
       <a href="/speakers.html" >Speakers</a>
-      <a href="/tickets.html" style="display: none" >Tickets</a>
+      <a href="/tickets.html" >Tickets</a>
       <a href="/contact.html" >Contact</a>
       <a class="nav__cfp" href="https://rubycommunity.africa/cfp/ruby-conf-africa-2027" target="_blank" rel="noopener noreferrer">Call for Papers</a>
 
@@ -337,7 +369,8 @@
       </p>
 
       <div class="home-hero__actions">
-        <a class="home-hero__primary" href="https://rubycommunity.africa/cfp/ruby-conf-africa-2027" target="_blank" rel="noopener noreferrer">
+        <a class="home-hero__primary" href="/tickets">Buy Tickets</a>
+        <a class="home-hero__secondary" href="https://rubycommunity.africa/cfp/ruby-conf-africa-2027" target="_blank" rel="noopener noreferrer">
           Submit a Proposal
         </a>
         <a class="home-hero__secondary" href="/about-us">Learn More</a>
@@ -418,6 +451,7 @@
           <p class="road__date">21st - 22nd May 2027</p>
           <h3>Ruby Conf Africa 2027</h3>
           <p class="road__place">Sarit Expo Centre, Nairobi, Kenya</p>
+          <a class="band__cta" href="/tickets">Buy Tickets</a>
         </div>
       </li>
     </ol>
@@ -849,7 +883,10 @@
 <!-- Why Attend -->
 <section class="band band--ink">
 <div class="band__inner reasons">
-    <h2>Why Attend The Conference?</h2>
+    <div>
+        <h2>Why Attend The Conference?</h2>
+        <a class="band__cta" href="/tickets">Buy Tickets</a>
+    </div>
     <dl data-reveal>
         <div>
             <dt>Networking Opportunities</dt>
@@ -1792,7 +1829,7 @@ Home</h4>
 Speakers
             </a>
           </li>
-        <li style="display: none">
+        <li>
             <a href="/tickets"
                class="text-gray-300 hover:text-red-400 transition-colors duration-200 flex items-center group" >
                 <i class="fas fa-ticket mr-2 text-red-400 opacity-0 group-hover:opacity-100 transition-opacity duration-200"></i>

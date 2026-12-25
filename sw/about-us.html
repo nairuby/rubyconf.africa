@@ -2,7 +2,17 @@
 <html
   lang="sw"
 >
-  <head>
+  
+
+
+
+
+
+
+
+
+
+<head>
 	<meta charset="utf-8"/>
 	<!-- Theme: the visitor's choice, otherwise their device setting. Set here so the page never flashes. -->
 	<script>
@@ -13,8 +23,18 @@
 			document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
 		})();
 	</script>
-	<title>About Ruby Conf Africa 2027</title>
-	<meta name="description" content="Learn about Ruby Conf, our mission to connect Ruby developers in Africa, our team, and how to get involved in this vibrant community."/>
+	<title>Kuhusu Ruby Conf Africa 2027</title>
+	<meta name="description" content="Jifunze kuhusu Ruby Conf, lengo letu la kuunganisha wasanidi programu wa Ruby barani Afrika, timu yetu, na jinsi ya kushiriki katika jamii hii."/>
+	
+	<link rel="canonical" href="https://rubyconf.africa/sw/about-us"/>
+	<!-- Keep hreflang right before href: jekyll-polyglot uses it to leave the default language's links alone. -->
+	<link rel="alternate" hreflang="en" href="https://rubyconf.africa/about-us"/>
+	<link rel="alternate" hreflang="fr" href="https://rubyconf.africa/fr/about-us"/>
+	<link rel="alternate" hreflang="sw" href="https://rubyconf.africa/sw/about-us"/>
+	<link rel="alternate" hreflang="ja" href="https://rubyconf.africa/ja/about-us"/>
+	<link rel="alternate" hreflang="ru" href="https://rubyconf.africa/ru/about-us"/>
+	<link rel="alternate" hreflang="x-default" href="https://rubyconf.africa/about-us"/>
+	
 
 	<!-- Favicon -->
 	<link rel="icon" href="/sw/images/favicons/favicon.ico" type="image/x-icon"/>
@@ -65,19 +85,19 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 
 	<!-- Open Graph meta tags -->
-	<meta property="og:title" content="About Ruby Conf Africa 2027"/>
-	<meta property="og:description" content="Learn about Ruby Conf, our mission to connect Ruby developers in Africa, our team, and how to get involved in this vibrant community."/>
+	<meta property="og:title" content="Kuhusu Ruby Conf Africa 2027"/>
+	<meta property="og:description" content="Jifunze kuhusu Ruby Conf, lengo letu la kuunganisha wasanidi programu wa Ruby barani Afrika, timu yetu, na jinsi ya kushiriki katika jamii hii."/>
 	<meta property="og:image" content="https://rubyconf.africa/images/og_rubyconf2.png"/>
-	<meta property="og:url" content="https://rubyconf.africa/about-us"/>
+	<meta property="og:url" content="https://rubyconf.africa/sw/about-us"/>
 	<meta property="og:type" content="website"/>
 	<meta property="og:site_name" content="Ruby Conf Africa 2027"/>
 
 	<!-- Twitter meta tags -->
 	<meta name="twitter:card" content="summary_large_image"/>
 	<meta property="twitter:domain" content="rubyconf.africa">
-	<meta property="twitter:url" content="https://rubyconf.africa">
-	<meta name="twitter:title" content="About Ruby Conf Africa 2027"/>
-	<meta name="twitter:description" content="Learn about Ruby Conf, our mission to connect Ruby developers in Africa, our team, and how to get involved in this vibrant community."/>
+	<meta property="twitter:url" content="https://rubyconf.africa/sw/about-us">
+	<meta name="twitter:title" content="Kuhusu Ruby Conf Africa 2027"/>
+	<meta name="twitter:description" content="Jifunze kuhusu Ruby Conf, lengo letu la kuunganisha wasanidi programu wa Ruby barani Afrika, timu yetu, na jinsi ya kushiriki katika jamii hii."/>
 	<meta name="twitter:image" content="https://rubyconf.africa/images/og_rubyconf2.png"/>
 
 	<!-- JSON-LD -->
@@ -86,8 +106,8 @@
 			"@context": "https://schema.org",
 			"@type": "Event",
 			"name": "Ruby Conf Africa 2027",
-			"description": "Learn about Ruby Conf, our mission to connect Ruby developers in Africa, our team, and how to get involved in this vibrant community.",
-			"image": "/images/logo/arc_logo_coloured.png",
+			"description": "Jiunge nasi tarehe 21-22 Mei, 2027 kwenye Ruby Conference Africa jijini Nairobi, Kenya. Kutana na wasanidi programu wakuu wa Ruby, jifunze kupitia vipindi vyenye elimu, na ugundue mwelekeo mpya katika ulimwengu wa Ruby.",
+			"image": "https://rubyconf.africa/images/og_rubyconf2.png",
 			"startDate": "2027-05-21T09:00",
 			"endDate": "2027-05-22",
 			"eventStatus": "https://schema.org/EventScheduled",
@@ -100,7 +120,19 @@
 					"addressLocality": "Nairobi",
 					"addressCountry": "KE"
 				}
-			}
+			},
+			"offers": [
+				
+				{
+					"@type": "Offer",
+					"name": "Tiketi za Sikukuu",
+					"price": "500",
+					"priceCurrency": "KES",
+					"availability": "https://schema.org/InStock",
+					"url": "https://tickets.rubyconf.africa/events/ruby-conf-africa-2027/orders/new?ticket_id=15dILp"
+				}
+				
+			]
 		}
 	</script>
 </head>
@@ -123,7 +155,7 @@
       <a href="/sw/schedule.html" style="display: none" >Ratiba</a>
       <a href="/sw/about-us.html" aria-current="page">Kuhusu</a>
       <a href="/sw/speakers.html" >Wazungumzaji</a>
-      <a href="/tickets.html" style="display: none" >Tiketi</a>
+      <a href="/sw/tickets.html" >Tiketi</a>
       <a href="/sw/contact.html" >Mawasiliano</a>
       <a class="nav__cfp" href="https://rubycommunity.africa/cfp/ruby-conf-africa-2027" target="_blank" rel="noopener noreferrer">Call for Papers</a>
 
@@ -582,7 +614,21 @@
       
     
   </div>
-</section></main>
+</section>
+
+<!-- Closing band that sends visitors to the Tickets page. -->
+
+
+
+<section class="band band--ink">
+  <div class="band__inner">
+    <h2>Uko tayari kujiunga nasi?</h2>
+    <p class="tickets-cta__text">Usikose mkutano mkuu wa Ruby barani Afrika. Pata tiketi zako sasa na uwe sehemu ya jamii ya Ruby.</p>
+    <a class="band__cta" href="/sw/tickets">Nunua Tiketi</a>
+  </div>
+</section>
+
+</main>
 
       <!-- Footer -->
       <!-- Modern Footer Component with Tailwind CSS and Internationalization -->
@@ -803,7 +849,7 @@ Nyumbani</h4>
 Wazungumzaji
             </a>
           </li>
-        <li style="display: none">
+        <li>
             <a href="/sw/tickets"
                class="text-gray-300 hover:text-red-400 transition-colors duration-200 flex items-center group" >
                 <i class="fas fa-ticket mr-2 text-red-400 opacity-0 group-hover:opacity-100 transition-opacity duration-200"></i>

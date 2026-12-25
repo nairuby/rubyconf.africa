@@ -600,6 +600,22 @@
   background: var(--night);
 }
 
+.invite__second .band__cta {
+  display: flex;
+  width: fit-content;
+  margin-top: 1.5rem;
+  text-decoration: none;
+}
+
+/* Closing tickets band */
+.tickets-cta__text {
+  max-width: 38rem;
+  margin-top: 0.75rem;
+  color: #ecdcdc;
+  font-size: 1.125rem;
+  line-height: 1.55;
+}
+
 /* Tickets */
 .passes {
   display: grid;
@@ -653,6 +669,16 @@
 
 .pass .band__cta {
   margin-top: 1.25rem;
+}
+
+.passes__all {
+  margin-top: 1.5rem;
+}
+
+.passes__all a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
 }
 
 .included {

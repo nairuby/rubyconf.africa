@@ -2,7 +2,17 @@
 <html
   lang="ru"
 >
-  <head>
+  
+
+
+
+
+
+
+
+
+
+<head>
 	<meta charset="utf-8"/>
 	<!-- Theme: the visitor's choice, otherwise their device setting. Set here so the page never flashes. -->
 	<script>
@@ -15,6 +25,16 @@
 	</script>
 	<title>Ruby Conf Africa Blogs</title>
 	<meta name="description" content="Explore the latest news, insights, and updates about Ruby Conf Africa. Stay informed about our events, speakers, and community activities."/>
+	
+	<link rel="canonical" href="https://rubyconf.africa/ru/blog"/>
+	<!-- Keep hreflang right before href: jekyll-polyglot uses it to leave the default language's links alone. -->
+	<link rel="alternate" hreflang="en" href="https://rubyconf.africa/blog"/>
+	<link rel="alternate" hreflang="fr" href="https://rubyconf.africa/fr/blog"/>
+	<link rel="alternate" hreflang="sw" href="https://rubyconf.africa/sw/blog"/>
+	<link rel="alternate" hreflang="ja" href="https://rubyconf.africa/ja/blog"/>
+	<link rel="alternate" hreflang="ru" href="https://rubyconf.africa/ru/blog"/>
+	<link rel="alternate" hreflang="x-default" href="https://rubyconf.africa/blog"/>
+	
 
 	<!-- Favicon -->
 	<link rel="icon" href="/ru/images/favicons/favicon.ico" type="image/x-icon"/>
@@ -68,14 +88,14 @@
 	<meta property="og:title" content="Ruby Conf Africa Blogs"/>
 	<meta property="og:description" content="Explore the latest news, insights, and updates about Ruby Conf Africa. Stay informed about our events, speakers, and community activities."/>
 	<meta property="og:image" content="https://rubyconf.africa/images/og_rubyconf2.png"/>
-	<meta property="og:url" content="https://rubyconf.africa/blog"/>
+	<meta property="og:url" content="https://rubyconf.africa/ru/blog"/>
 	<meta property="og:type" content="website"/>
 	<meta property="og:site_name" content="Ruby Conf Africa 2027"/>
 
 	<!-- Twitter meta tags -->
 	<meta name="twitter:card" content="summary_large_image"/>
 	<meta property="twitter:domain" content="rubyconf.africa">
-	<meta property="twitter:url" content="https://rubyconf.africa">
+	<meta property="twitter:url" content="https://rubyconf.africa/ru/blog">
 	<meta name="twitter:title" content="Ruby Conf Africa Blogs"/>
 	<meta name="twitter:description" content="Explore the latest news, insights, and updates about Ruby Conf Africa. Stay informed about our events, speakers, and community activities."/>
 	<meta name="twitter:image" content="https://rubyconf.africa/images/og_rubyconf2.png"/>
@@ -86,8 +106,8 @@
 			"@context": "https://schema.org",
 			"@type": "Event",
 			"name": "Ruby Conf Africa 2027",
-			"description": "Explore the latest news, insights, and updates about Ruby Conf Africa. Stay informed about our events, speakers, and community activities.",
-			"image": "/images/logo/arc_logo_coloured.png",
+			"description": "Присоединяйтесь к нам 21–22 мая 2027 года на Ruby Conference Africa в Найроби, Кения. Общайтесь с ведущими Ruby-разработчиками, посещайте полезные доклады и узнавайте о последних трендах в мире Ruby.",
+			"image": "https://rubyconf.africa/images/og_rubyconf2.png",
 			"startDate": "2027-05-21T09:00",
 			"endDate": "2027-05-22",
 			"eventStatus": "https://schema.org/EventScheduled",
@@ -100,7 +120,19 @@
 					"addressLocality": "Nairobi",
 					"addressCountry": "KE"
 				}
-			}
+			},
+			"offers": [
+				
+				{
+					"@type": "Offer",
+					"name": "Праздничные билеты",
+					"price": "500",
+					"priceCurrency": "KES",
+					"availability": "https://schema.org/InStock",
+					"url": "https://tickets.rubyconf.africa/events/ruby-conf-africa-2027/orders/new?ticket_id=15dILp"
+				}
+				
+			]
 		}
 	</script>
 </head>
@@ -123,7 +155,7 @@
       <a href="/ru/schedule.html" style="display: none" >Расписание</a>
       <a href="/ru/about-us.html" >О нас</a>
       <a href="/ru/speakers.html" >Спикеры</a>
-      <a href="/tickets.html" style="display: none" >Билеты</a>
+      <a href="/ru/tickets.html" >Билеты</a>
       <a href="/ru/contact.html" >Контакты</a>
       <a class="nav__cfp" href="https://rubycommunity.africa/cfp/ruby-conf-africa-2027" target="_blank" rel="noopener noreferrer">Call for Papers</a>
 
@@ -563,7 +595,7 @@
 Спикеры
             </a>
           </li>
-        <li style="display: none">
+        <li>
             <a href="/ru/tickets"
                class="text-gray-300 hover:text-red-400 transition-colors duration-200 flex items-center group" >
                 <i class="fas fa-ticket mr-2 text-red-400 opacity-0 group-hover:opacity-100 transition-opacity duration-200"></i>
