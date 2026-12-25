@@ -14,7 +14,7 @@
       <a href="{{ site.baseurl }}/schedule.html" style="display: none" {% if page.url contains "/schedule" %}aria-current="page"{% endif %}>{{ nav.schedule }}</a>
       <a href="{{ site.baseurl }}/about-us.html" {% if page.url contains "/about-us" %}aria-current="page"{% endif %}>{{ nav.about }}</a>
       <a href="{{ site.baseurl }}/speakers.html" {% if page.url contains "/speakers" %}aria-current="page"{% endif %}>{{ nav.speakers }}</a>
-      <a href="{{ site.baseurl }}/tickets.html" style="display: none" {% if page.url contains "/tickets" %}aria-current="page"{% endif %}>{{ nav.tickets }}</a>
+      <a href="{{ site.baseurl }}/tickets.html" {% if page.url contains "/tickets" %}aria-current="page"{% endif %}>{{ nav.tickets }}</a>
       <a href="{{ site.baseurl }}/contact.html" {% if page.url contains "/contact" %}aria-current="page"{% endif %}>{{ nav.contact }}</a>
       <a class="nav__cfp" href="{{ site.data.conference.info.cfp_url }}" target="_blank" rel="noopener noreferrer">Call for Papers</a>
 

@@ -302,7 +302,7 @@ contact_page:
   sponsorship_text: "Je, unataka kuunga mkono Ruby Conf Africa 2027? Jifunze kuhusu nafasi zetu za udhamini."
   contact_sponsorship: "Wasiliana Nasi Kuhusu Udhamini →"
   tickets_registration: "Tiketi na Usajili"
-  tickets_text: "Tiketi za Ruby Conf Africa 2027 zitapatikana hivi karibuni! Endelea kufuatilia."
+  tickets_text: "Tiketi za sikukuu za Ruby Conf Africa 2027 zinauzwa sasa."
   buy_ticket: "Nunua Tiketi →"
   community: "Jumuiya"
   community_text: "Jiunge na Jumuiya ya Ruby ya Afrika na ungana na watengenezaji programu wenzako."
@@ -337,7 +337,13 @@ schedule_page:
   schedule_coming_soon: "Ratiba inakuja hivi karibuni! Subiri kwa masasisho."
   keynote: "Hotuba kuu"
 
+about_page:
+  seo_title: "Kuhusu Ruby Conf Africa 2027"
+  seo_description: "Jifunze kuhusu Ruby Conf, lengo letu la kuunganisha wasanidi programu wa Ruby barani Afrika, timu yetu, na jinsi ya kushiriki katika jamii hii."
+
 tickets_page:
+  seo_title: "Tiketi za Ruby Conf Africa 2027"
+  seo_description: "Nunua tiketi za Ruby Conf Africa 2027, tarehe 21-22 Mei katika Sarit Expo Centre, Nairobi, Kenya. Siku mbili za mazungumzo ya Ruby, pamoja na kahawa, chakula cha mchana na vifaa vya mkutano."
   title: "Tiketi"
   description: "Pata tiketi zako kwa Ruby Conf Africa 2027."
   get_tickets_for: "Pata tiketi zako kwa<br>Ruby Conf Africa 2027"
@@ -372,6 +378,10 @@ tickets_page:
   buy_full_pass: "Nunua Pasi kamili"
   buy_normal_pass: "Nunua Pasi ya kawaida"
   buy_early_bird: "Nunua tiketi za jamii za mapema"
+  holiday_ticket: "Tiketi za Sikukuu"
+  holiday_ticket_desc: "Pasi ya tiketi za sikukuu"
+  buy_holiday_ticket: "Nunua tiketi za sikukuu"
+  view_all_tickets: "Tazama tiketi zote"
   buy_group_pass: "Nunua Pasi ya kikundi"
   three_full_pass: "Tiketi 3 za Pasi kamili"
   two_day_party: "Mkutano wa siku 2 + Sherehe ya kuunganisha"

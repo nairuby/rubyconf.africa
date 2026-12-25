@@ -302,7 +302,7 @@ contact_page:
   sponsorship_text: "Vous souhaitez soutenir la Ruby Conf Africa 2027 ? Découvrez nos opportunités de sponsoring."
   contact_sponsorship: "Contactez-nous pour le Sponsoring →"
   tickets_registration: "Billets et Inscription"
-  tickets_text: "Les billets pour la Ruby Conf Africa 2027 seront bientôt disponibles ! Restez à l'écoute."
+  tickets_text: "Les billets des fêtes pour la Ruby Conf Africa 2027 sont en vente."
   buy_ticket: "Acheter des tickets →"
   community: "Communauté"
   community_text: "Rejoignez la Communauté Ruby Africaine et connectez-vous avec d'autres développeurs."
@@ -337,7 +337,13 @@ schedule_page:
   schedule_coming_soon: "Programme bientôt disponible ! Restez à l'écoute pour les mises à jour."
   keynote: "Conférence principale"
 
+about_page:
+  seo_title: "À propos de Ruby Conf Africa 2027"
+  seo_description: "Découvrez Ruby Conf, notre mission de rapprocher les développeurs Ruby en Afrique, notre équipe et comment participer à cette communauté dynamique."
+
 tickets_page:
+  seo_title: "Billets pour Ruby Conf Africa 2027"
+  seo_description: "Achetez vos billets pour Ruby Conf Africa 2027, les 21-22 mai au Sarit Expo Centre à Nairobi, Kenya. Deux jours de conférences Ruby, avec café, déjeuner et matériel de conférence inclus."
   title: "Billets"
   description: "Obtenez vos billets pour Ruby Conf Africa 2027."
   get_tickets_for: "Obtenez vos billets pour<br>Ruby Conf Africa 2027"
@@ -372,6 +378,10 @@ tickets_page:
   buy_full_pass: "Acheter le Pass complet"
   buy_normal_pass: "Acheter le Pass normal"
   buy_early_bird: "Acheter des billets communautaires lève-tôt"
+  holiday_ticket: "Billets des fêtes"
+  holiday_ticket_desc: "Pass billets des fêtes"
+  buy_holiday_ticket: "Acheter des billets des fêtes"
+  view_all_tickets: "Voir tous les billets"
   buy_group_pass: "Acheter le Pass de groupe"
   three_full_pass: "3 billets Pass complet"
   two_day_party: "Conférence de 2 jours + Soirée de réseautage"

@@ -1,5 +1,15 @@
 # Conference information for 2027
 cfp_url: "https://rubycommunity.africa/cfp/ruby-conf-africa-2027"
+tickets_url: "https://tickets.rubyconf.africa/events/ruby-conf-africa-2027"
+# Tickets on sale at tickets_url. Used by the Tickets page and by the event data search engines read.
+# name, description, button and includes are keys under tickets_page in _data/translations.
+tickets:
+  - id: "15dILp"
+    price: "500"
+    name: holiday_ticket
+    description: holiday_ticket_desc
+    button: buy_holiday_ticket
+    includes: [two_day_access, all_main_stage, coffee_lunch, conference_materials]
 conference:
   name: "Ruby Conf Africa 2027"
   dates: "May 21-22, 2027"

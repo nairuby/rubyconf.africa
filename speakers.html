@@ -1,5 +1,6 @@
 ---
 layout: modern/application
+translation: speakers_page
 permalink: /speakers
 title: "Speakers for Ruby Conf Africa 2027"
 description: "Meet the incredible lineup of Ruby experts sharing their knowledge at Ruby Conf Africa 2027. Browse speaker profiles, session topics, and more."
@@ -50,7 +51,7 @@ image: "/images/logo/arc_logo_coloured.png"
     <div class="invite__second">
       <h3>{{ translations.speakers_page.want_to_attend }}</h3>
       <p>{{ translations.speakers_page.want_to_attend_text }}</p>
-      <a href="/tickets" style="display: none;">{{ translations.speakers_page.buy_ticket | remove: "→" | strip }}</a>
+      <a class="band__cta" href="/tickets">{{ translations.home.ticket }}</a>
       <a href="/code-of-conduct">{{ translations.speakers_page.code_of_conduct }}</a>
     </div>
   </div>
